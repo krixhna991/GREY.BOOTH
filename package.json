@@ -1,0 +1,34 @@
+{
+  "name": "greybooth",
+  "productName": "GREY.BOOTH",
+  "version": "1.0.0",
+  "description": "macOS style Photo Booth for Windows 10 & 11",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && electron-builder --win"
+  },
+  "build": {
+    "appId": "com.greybooth.app",
+    "productName": "GREY.BOOTH",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "installerIcon": "icon.ico",
+      "uninstallerIcon": "icon.ico"
+    }
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^25.0.0"
+  }
+}
